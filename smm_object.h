@@ -1,46 +1,25 @@
-//
-//  smm_object.h
-//  SMMarble object
-//
-//  Created by Juyeop Kim on 2023/11/05.
-//
-
 #ifndef smm_object_h
 #define smm_object_h
 
-/* node type :
-    lecture,
-    restaurant,
-    laboratory,
-    home,
-    experiment,
-    foodChance,
-    festival
-*/
+typedef struct smmPlayer SmmPlayer;
 
+void *smmObj_create(const char *name, int type, int credit, int energy);
+const char *smmObj_getName(const void *object);
+int smmObj_getType(const void *object);
+int smmObj_getCredit(const void *object);
+int smmObj_getEnergy(const void *object);
+int smmObj_randomGrade(void);
+const char *smmObj_getGradeName(int grade);
 
-/* grade :
-    A+,
-    A0,
-    A-,
-    B+,
-    B0,
-    B-,
-    C+,
-    C0,
-    C-
-*/s
+SmmPlayer *smmPlayer_create(const char *name, int energy);
+const char *smmPlayer_getName(const SmmPlayer *player);
+int smmPlayer_getPosition(const SmmPlayer *player);
+long long smmPlayer_getEnergy(const SmmPlayer *player);
+long long smmPlayer_getCredit(const SmmPlayer *player);
+int smmPlayer_getExperimentTarget(const SmmPlayer *player);
+void smmPlayer_setPosition(SmmPlayer *player, int position);
+void smmPlayer_setExperimentTarget(SmmPlayer *player, int target);
+void smmPlayer_addEnergy(SmmPlayer *player, int energy);
+void smmPlayer_addCredit(SmmPlayer *player, int credit);
 
-
-
-//object generation
-int smmObj_genNode(void);
-
-//member retrieving
-
-
-//element to string
-
-
-
-#endif /* smm_object_h */
+#endif
